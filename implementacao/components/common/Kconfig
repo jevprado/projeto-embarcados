@@ -1,0 +1,64 @@
+menu "DeckMacro BLE"
+
+    config DECKMACRO_DEVICE_NAME
+        string "Nome anunciado no Bluetooth"
+        default "DeckMacro BLE"
+
+    config DECKMACRO_BLE_PASSKEY
+        bool "Pareamento com senha de 6 dígitos exibida no OLED"
+        default n
+        help
+            Desligado: pareamento "Just Works" com LE Secure Connections.
+            Ligado: o OLED mostra uma senha que deve ser digitada no host,
+            o que protege contra ataque de intermediário (MITM).
+
+    config DECKMACRO_ENCODER_COUNTS_PER_DETENT
+        int "Pulsos do PCNT por detente do encoder"
+        range 1 8
+        default 4
+        help
+            O KY-040 gera um ciclo completo de quadratura (4 bordas) por
+            detente. Se um clique do encoder gerar dois passos, use 2.
+
+    config DECKMACRO_ENCODER_INVERT
+        bool "Inverter o sentido do encoder"
+        default n
+
+    config DECKMACRO_LED_COMMON_ANODE
+        bool "LED RGB de anodo comum"
+        default n
+        help
+            Deixe desligado para LED/módulo de catodo comum (pino "-" no GND).
+
+    config DECKMACRO_OLED_I2C_ADDR
+        hex "Endereço I2C do OLED"
+        default 0x3C
+
+    config DECKMACRO_OLED_HEIGHT
+        int "Altura do OLED em pixels"
+        range 32 64
+        default 64
+
+    config DECKMACRO_OLED_ROTATE_180
+        bool "Girar a imagem do OLED em 180 graus"
+        default n
+
+    config DECKMACRO_BUZZER_ENABLE
+        bool "Bipes no buzzer"
+        default y
+
+    config DECKMACRO_BATTERY_ENABLE
+        bool "Medir bateria no GPIO 35 (divisor 100k/100k)"
+        default n
+        help
+            Desligado: o dispositivo informa 100 % ao host (alimentação USB).
+
+    config DECKMACRO_IDLE_ADV_TIMEOUT_S
+        int "Segundos anunciando sem conexão antes do deep sleep (0 = nunca)"
+        default 120
+
+    config DECKMACRO_IDLE_CONN_TIMEOUT_S
+        int "Segundos conectado sem uso antes do deep sleep (0 = nunca)"
+        default 600
+
+endmenu

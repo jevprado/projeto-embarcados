@@ -1,0 +1,16 @@
+# ESP-IDF
+implementacao/build/
+implementacao/managed_components/
+implementacao/dependencies.lock
+implementacao/sdkconfig
+implementacao/sdkconfig.old
+
+# Os artigos não devem ser versionados — só os links no README
+*.pdf
+
+# Editores e sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
